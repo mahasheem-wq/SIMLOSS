@@ -1,7 +1,7 @@
 FROM python:3.11-slim
 WORKDIR /app
-COPY requirements.txt .
+COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt gunicorn
 COPY server.py index.html ./
 ENV PORT=10000
-CMD gunicorn --bind 0.0.0.0:${PORT} --workers 1 --threads 1 server:app
+CMD gunicorn --bind 0.0.0.0:${PORT} --workers 1 --threads 1 --timeout 240 server:app
